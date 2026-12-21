@@ -1,6 +1,6 @@
 """Serqo Search API client (stdlib only) for ``POST /v1/search``.
 
-Contract (from ``sdks/python/API.md`` and ``web/public/openapi.yaml``):
+Contract (see https://serqo.io/docs/search-api and https://serqo.io/openapi.yaml):
 - The API key travels only in the ``x-api-key`` header.
 - The JSON body uses ``q``, ``engine`` (``google``), ``type`` (``web``),
   ``gl`` and ``hl``.
@@ -47,9 +47,7 @@ def build_search_endpoint(base_url: str) -> str:
 class SerqoClient:
     """Thin client for one Google web search request.
 
-    The API origin is fixed at ``https://api.serqo.io``. Offline tests
-    monkeypatch the module-level ``DEFAULT_BASE_URL`` constant in-process;
-    no environment variable or CLI flag can change it.
+    Uses the official Serqo API origin ``https://api.serqo.io``.
     """
 
     def __init__(

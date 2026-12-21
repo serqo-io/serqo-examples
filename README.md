@@ -32,18 +32,16 @@ cd serqo-examples
 export SERQO_API_KEY="your-api-key"
 ```
 
-Run the rank tracker:
+Run the rank tracker from the repository root:
 
 ```sh
-cd python-rank-tracker
-python3 rank_tracker.py --keyword "best cloud database" --domain example.com --gl us --hl en --output ranks.csv
+python3 python-rank-tracker/rank_tracker.py --keyword "best cloud database" --domain example.com --gl us --hl en --output ranks.csv
 ```
 
 Run the AI search agent without an LLM:
 
 ```sh
-cd ../ai-search-agent
-python3 -m ai_search_agent --no-llm "Which SERP API supports Google and Bing?"
+(cd ai-search-agent && python3 -m ai_search_agent --no-llm "Which SERP API supports Google and Bing?")
 ```
 
 For environment setup, LLM configuration, full option lists, output formats, and error handling, see the README in each example.

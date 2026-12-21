@@ -7,9 +7,7 @@ one CSV row per keyword.
 
 Design constraints:
 - No third-party dependencies; HTTP, JSON and CSV use the Python stdlib.
-- The Serqo API origin is fixed at ``https://api.serqo.io``; it cannot be
-  overridden through the CLI or environment. Tests monkeypatch the
-  module-level ``API_BASE_URL`` constant to point at a local mock server.
+- The Serqo API origin is fixed at ``https://api.serqo.io``.
 - The API key is read from ``SERQO_API_KEY`` (preferred) or ``SERP_API_KEY``
   and is only sent in the ``x-api-key`` header. It is never written to CSV,
   logs or error messages.
@@ -33,8 +31,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
-# Official Serqo API origin. This is intentionally not user-configurable;
-# offline tests monkeypatch this module-level constant.
+# Official Serqo API origin.
 API_BASE_URL = "https://api.serqo.io"
 DEFAULT_TIMEOUT = 30.0
 MAX_START = 1_000_000
@@ -257,8 +254,7 @@ def _make_row(
 class RankTracker:
     """Serqo Search API client that locates a target in organic results.
 
-    The client always targets the official Serqo API origin
-    (``https://api.serqo.io``); no base URL configuration is exposed.
+    Uses the official Serqo API origin (``https://api.serqo.io``).
 
     Args:
         api_key: Serqo API key sent via ``x-api-key``.
