@@ -38,7 +38,6 @@ Optional environment variables:
 | `SERQO_API_KEY` | Preferred API key variable. |
 | `SERP_API_KEY` | Fallback API key variable. |
 
-The example always calls the fixed official API origin `https://api.serqo.io`; it does not read a base URL setting from the environment or CLI.
 
 Never commit `.env`, real keys, or shell history containing keys.
 
@@ -47,7 +46,7 @@ Never commit `.env`, real keys, or shell history containing keys.
 No installation step is required because there are no third-party dependencies.
 
 ```sh
-cd examples/python-rank-tracker
+cd python-rank-tracker
 
 # One keyword, CSV to a file
 python3 rank_tracker.py \
@@ -120,11 +119,11 @@ Columns, in order:
 Tests are fully offline and use a local `127.0.0.1` mock HTTP server; no API key or external network is needed.
 
 ```sh
-cd examples/python-rank-tracker
+cd python-rank-tracker
 python3 -m unittest discover -s tests
 ```
 
-Add `-v` for per-test names. Coverage includes found/not-found results, subdomain and lookalike boundaries, optional URL path matching, `nextStart` and `nextCursor` pagination, `--start`, `--pages` limits, HTTP errors, timeouts, network errors, parse errors, missing API keys, CLI batch/file input, fixed API origin handling, and CSV output. Tests monkeypatch the module-level API origin constant in-process; the CLI and environment expose no base URL override.
+Add `-v` for per-test names. Coverage includes found/not-found results, subdomain and lookalike boundaries, optional URL path matching, `nextStart` and `nextCursor` pagination, `--start`, `--pages` limits, HTTP errors, timeouts, network errors, parse errors, missing API keys, CLI batch/file input, and CSV output.
 
 ## Limits and known boundaries
 

@@ -1,16 +1,70 @@
 # Serqo API Examples
 
-Runnable, standard-library-only Python examples for the Serqo Search API.
-
-Both examples call the fixed Serqo API origin `https://api.serqo.io`. Get an API key from https://serqo.io/console/keys.
+Runnable Python examples for the Serqo Search API. Both examples use only the Python standard library and need no package installation.
 
 ## Examples
 
-- [python-rank-tracker](./python-rank-tracker/) — Check where a domain ranks in Google web results for one or more keywords, with pagination, CSV output, and offline tests.
-- [ai-search-agent](./ai-search-agent/) — Answer a question from Serqo Google web results with an optional OpenAI-compatible LLM and numbered source citations, or use the clearly labelled `--no-llm` local summary mode.
+### Python Rank Tracker
 
-Each example has its own README, `.env.example`, requirements file, and offline test suite.
+Check where a domain ranks in Google web results for one or more keywords. The CLI supports pagination, CSV output, and configurable country and language settings.
+
+[Read the setup, options, and limits](./python-rank-tracker/)
+
+### AI Search Agent
+
+Answer a question using Serqo Google web results. The example can call an OpenAI-compatible LLM and return numbered source citations, or run with `--no-llm` to print a local extractive summary.
+
+[Read the setup, options, and limits](./ai-search-agent/)
+
+## Requirements
+
+- Python 3.10 or newer.
+- A Serqo API key from [the Serqo console](https://serqo.io/console/keys).
+- An LLM endpoint, API key, and model name if you want generated answers in the AI Search Agent.
+
+Search API usage consumes Serqo credits; see [pricing](https://serqo.io/pricing).
+
+## Quick start
+
+```sh
+git clone https://github.com/serqo-io/serqo-examples.git
+cd serqo-examples
+export SERQO_API_KEY="your-api-key"
+```
+
+Run the rank tracker:
+
+```sh
+cd python-rank-tracker
+python3 rank_tracker.py --keyword "best cloud database" --domain example.com --gl us --hl en --output ranks.csv
+```
+
+Run the AI search agent without an LLM:
+
+```sh
+cd ../ai-search-agent
+python3 -m ai_search_agent --no-llm "Which SERP API supports Google and Bing?"
+```
+
+For environment setup, LLM configuration, full option lists, output formats, and error handling, see the README in each example.
+
+## Tests
+
+From the repository root:
+
+```sh
+python3 -m unittest discover -s python-rank-tracker/tests -v
+python3 -m unittest discover -s ai-search-agent/tests -v
+```
+
+Both suites are offline.
+
+## Documentation
+
+- [Search API documentation](https://serqo.io/docs/search-api)
+- [OpenAPI specification](https://serqo.io/openapi.yaml)
+- [SDK documentation](https://serqo.io/docs/sdks)
 
 ## License
 
-MIT
+[MIT](./LICENSE)

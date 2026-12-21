@@ -16,7 +16,7 @@ Requirements: Python 3.10+ and the standard library only. No packages to install
 ## Setup
 
 ```sh
-cd examples/ai-search-agent
+cd ai-search-agent
 cp .env.example .env
 # Edit .env: set SERQO_API_KEY, and LLM_* if you want LLM answers
 set -a; source .env; set +a
@@ -54,7 +54,6 @@ If the question is passed as arguments, those words are joined into one query. W
 | `LLM_MODEL` | — | Model name sent in the chat completions body. Required in LLM mode. |
 | `LLM_TIMEOUT` | `30` | LLM request timeout in seconds. |
 
-The Serqo search client always calls the fixed official API origin `https://api.serqo.io`; it has no base URL override. `LLM_BASE_URL` remains configurable because it points to your chosen OpenAI-compatible LLM provider.
 
 LLM mode requires all three of `LLM_BASE_URL`, `LLM_API_KEY`, and `LLM_MODEL`. Local OpenAI-compatible servers that ignore the key can use any placeholder value. Missing LLM settings fail before the paid search request is sent, so a misconfigured run does not consume search credits. Use `--no-llm` to run without any LLM settings.
 
@@ -130,15 +129,15 @@ Serqo error envelopes surface `code`, `requestId`, `retryable`, and `retryAfterM
 ## Tests
 
 ```sh
-cd examples/ai-search-agent
+cd ai-search-agent
 python3 -m unittest discover -s tests -v
 ```
 
-The suite is offline. It starts a local mock HTTP server on `127.0.0.1` and covers the Serqo request/response contract, result trimming, prompt building, citation mapping, local mode, configuration precedence, redaction, and timeout, HTTP, malformed-response, empty-result, and missing-key failures. Tests monkeypatch the Serqo client's module-level origin constant in-process; no environment variable or CLI flag can override the fixed Serqo API base URL.
+The suite is offline and starts a local mock HTTP server on `127.0.0.1`. It covers the Serqo request/response contract, result trimming, prompt building, citation mapping, local mode, configuration precedence, redaction, and timeout, HTTP, malformed-response, empty-result, and missing-key failures.
 
 ## Security notes
 
 - Keep `.env` out of version control; `.gitignore` excludes it. `.env.example` contains placeholders only.
-- API keys are read from environment variables only, never from CLI flags. The Serqo key is sent only in `x-api-key` to the fixed `https://api.serqo.io` endpoint; the LLM key is sent only as a Bearer token to `LLM_BASE_URL`. Use HTTPS endpoints you trust, because both hosts receive their respective credentials.
+- API keys are read from environment variables only, never from CLI flags. The Serqo key is sent only in the `x-api-key` header on Serqo API requests; the LLM key is sent only as a Bearer token to `LLM_BASE_URL`. Use HTTPS endpoints you trust, because both hosts receive their respective credentials.
 - Error output redacts configured key strings, but avoid sharing terminal output that may contain other sensitive details from upstream error messages.
 - Search snippets are untrusted text. The system prompt tells the model to ignore instructions found inside snippets; that is a mitigation, not a guarantee.
