@@ -1,0 +1,22 @@
+[
+  {"id": "Q01", "q": "best crm software for startups"},
+  {"id": "Q02", "q": "how to benchmark api latency"},
+  {"id": "Q03", "q": "google search api documentation"},
+  {"id": "Q04", "q": "bing web search api pricing"},
+  {"id": "Q05", "q": "serp api rate limits"},
+  {"id": "Q06", "q": "node.js fetch timeout example"},
+  {"id": "Q07", "q": "postgresql full text search vs elasticsearch"},
+  {"id": "Q08", "q": "how to read p95 latency"},
+  {"id": "Q09", "q": "idempotency key retry http request"},
+  {"id": "Q10", "q": "search engine results page structure"},
+  {"id": "Q11", "q": "cloud cost optimization tools"},
+  {"id": "Q12", "q": "openapi 3.1 example"},
+  {"id": "Q13", "q": "python requests timeout best practice"},
+  {"id": "Q14", "q": "queues vs pub sub architecture"},
+  {"id": "Q15", "q": "how serp features affect clicks"},
+  {"id": "Q16", "q": "api error handling retryafter header"},
+  {"id": "Q17", "q": "structured data json-ld validation"},
+  {"id": "Q18", "q": "technical seo audit checklist"},
+  {"id": "Q19", "q": "server side rendering vs static site generation"},
+  {"id": "Q20", "q": "evaluate saas vendor pricing"}
+]

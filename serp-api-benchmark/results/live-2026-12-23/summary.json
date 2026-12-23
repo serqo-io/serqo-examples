@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 2,
+  "mode": "live",
+  "synthetic": false,
+  "startedAt": "2026-12-23T08:26:01.961Z",
+  "finishedAt": "2026-12-23T08:26:25.172Z",
+  "nodeVersion": "v26.13.1",
+  "queriesSha256": "f3770634a3843913d22174372c5445883297aabedece0212cf07a5f9c7a75e7a",
+  "maxRequests": 20,
+  "config": {
+    "engine": "google",
+    "type": "web",
+    "gl": "us",
+    "hl": "en",
+    "device": "desktop",
+    "mode": "auto"
+  },
+  "stats": {
+    "attempted": 20,
+    "http2xx": 20,
+    "schemaValid": 20,
+    "nonempty": 20,
+    "validEmpty": 0,
+    "failed": 0,
+    "schemaValidRate": 1,
+    "nonemptyRate": 1,
+    "validEmptyRate": 0,
+    "cache": {
+      "hit": 0,
+      "miss": 20,
+      "unknown": 0
+    },
+    "completeness": {
+      "nonemptyPages": 20,
+      "completeNonemptyPages": 20,
+      "completePagesRate": 1,
+      "itemsChecked": 200,
+      "completeItems": 200,
+      "completeItemsRate": 1,
+      "definition": "all result items on a nonempty page have non-empty title, url, and snippet strings"
+    },
+    "latency": {
+      "schemaValidUncached": {
+        "count": 20,
+        "minMs": 752.808,
+        "maxMs": 1246.315,
+        "medianMs": 775.587,
+        "p95Ms": null,
+        "thresholds": {
+          "medianMin": 20,
+          "p95Min": 50
+        },
+        "note": "p95 suppressed: 20 samples is below the 50-sample threshold"
+      },
+      "nonemptyUncached": {
+        "count": 20,
+        "minMs": 752.808,
+        "maxMs": 1246.315,
+        "medianMs": 775.587,
+        "p95Ms": null,
+        "thresholds": {
+          "medianMin": 20,
+          "p95Min": 50
+        },
+        "note": "p95 suppressed: 20 samples is below the 50-sample threshold"
+      },
+      "validEmptyUncached": {
+        "count": 0,
+        "minMs": null,
+        "maxMs": null,
+        "medianMs": null,
+        "p95Ms": null,
+        "thresholds": {
+          "medianMin": 20,
+          "p95Min": 50
+        },
+        "note": "p95 suppressed: 0 samples is below the 50-sample threshold"
+      },
+      "failed": {
+        "count": 0,
+        "minMs": null,
+        "maxMs": null,
+        "medianMs": null,
+        "p95Ms": null,
+        "thresholds": {
+          "medianMin": 20,
+          "p95Min": 50
+        },
+        "note": "p95 suppressed: 0 samples is below the 50-sample threshold"
+      }
+    },
+    "latencyDefinition": "client-observed duration from request start to full body; cache hits excluded from schemaValidUncached"
+  },
+  "credits": {
+    "header": "x-credits-used",
+    "observed": 20,
+    "total": 20,
+    "sumObserved": 20,
+    "allSettled": true
+  },
+  "account": {
+    "before": {
+      "ok": true,
+      "httpStatus": 200,
+      "errorCode": null,
+      "updatedAt": "2026-12-23T08:26:03.879Z",
+      "plan": {
+        "id": "scale",
+        "name": "Scale",
+        "status": "active"
+      },
+      "credits": {
+        "available": 657,
+        "reserved": 0,
+        "subscriptionRemaining": 0,
+        "purchasedRemaining": 657
+      },
+      "limits": {
+        "requestsPerSecond": 100,
+        "maxConcurrency": 200
+      }
+    },
+    "after": {
+      "ok": true,
+      "httpStatus": 200,
+      "errorCode": null,
+      "updatedAt": "2026-12-23T08:26:26.161Z",
+      "plan": {
+        "id": "scale",
+        "name": "Scale",
+        "status": "active"
+      },
+      "credits": {
+        "available": 637,
+        "reserved": 0,
+        "subscriptionRemaining": 0,
+        "purchasedRemaining": 637
+      },
+      "limits": {
+        "requestsPerSecond": 100,
+        "maxConcurrency": 200
+      }
+    }
+  },
+  "cost": {
+    "basis": "observed_settled_response_headers",
+    "actualCredits": 20,
+    "actualCreditsSource": "settled_response_headers",
+    "actualCreditsPer1000Nonempty": 1000,
+    "estimatedCreditsAtStandardListRule": 20,
+    "estimatedCreditsPer1000Nonempty": 1000,
+    "note": "actual credits from settled_response_headers"
+  },
+  "limitations": [
+    "One attempt per query; no automatic retries.",
+    "Latency is client-observed from request start to full body; one geographic origin and one network path only.",
+    "Completeness checks only non-empty title/url/snippet strings; it does not verify ranking accuracy or relevance.",
+    "Actual credits are taken from settled x-credits-used headers only when every attempt has a valid header; otherwise actualCredits stays null.",
+    "Small samples: p95 is suppressed below 50 samples; medians below 20 samples are suppressed."
+  ]
+}

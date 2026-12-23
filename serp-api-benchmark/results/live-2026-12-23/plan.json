@@ -1,0 +1,20 @@
+{
+  "mode": "live",
+  "synthetic": false,
+  "queriesFile": "queries.fixture.json",
+  "queriesSha256": "f3770634a3843913d22174372c5445883297aabedece0212cf07a5f9c7a75e7a",
+  "queryCount": 20,
+  "maxRequests": 20,
+  "timeoutMs": 20000,
+  "delayMs": 300,
+  "endpoint": "https://api.serqo.io/v1/search",
+  "defaultConfig": {
+    "engine": "google",
+    "type": "web",
+    "gl": "us",
+    "hl": "en",
+    "device": "desktop",
+    "mode": "auto"
+  },
+  "hardLiveCap": 20
+}

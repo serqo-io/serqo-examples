@@ -1,0 +1,18 @@
+{
+  "name": "serp-api-benchmark",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reproducible capped benchmark harness for Serqo Search API with offline fixtures",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "serp-bench": "./bin/serp-bench.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "fixture": "node bin/serp-bench.mjs --mode fixture --queries fixtures/queries.fixture.json --scenarios fixtures/synthetic-scenarios.json"
+  },
+  "license": "MIT"
+}

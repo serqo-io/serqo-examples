@@ -1,0 +1,39 @@
+
+> serp-api-benchmark@1.0.0 test
+> node --test
+
+✔ adapter sends the expected body/header and classifies responses (16.9285ms)
+✔ adapter timeout is a failed sample and does not throw (26.332583ms)
+✔ default endpoint and request body use only documented standard fields (0.1425ms)
+✔ GET /v1/me snapshot keeps only non-sensitive credit, plan, and limit fields (2.101833ms)
+✔ nonempty complete response is schema-valid and counts both result items (1.27675ms)
+✔ valid empty response is not a failure (0.080458ms)
+✔ HTTP 200 with success:false is a failure even though HTTP status is 200 (0.067041ms)
+✔ HTTP 422 is classified as failed and retains status (0.059792ms)
+✔ HTTP 429 keeps retryAfterMs from the error envelope (0.053ms)
+✔ HTTP 504 is failed with the JSON error code (0.049041ms)
+✔ malformed JSON is failed and flagged (0.050292ms)
+✔ incomplete result fields lower completeness without changing outcome (0.0745ms)
+✔ cache hit metadata is retained (0.080125ms)
+✔ timeout/network failures have null status and preserved duration (0.099083ms)
+✔ schema validation rejects missing required shapes (0.061042ms)
+✔ fixture CLI produces synthetic summary with expected counts and threshold gating (54.474042ms)
+✔ live mode rejects requests above the hard cap before sending anything (46.29375ms)
+✔ live mode requires explicit confirmation (43.912667ms)
+✔ documented-rule estimate excludes cache hits and failures (0.3515ms)
+✔ cost per 1,000 nonempty is null when there are no nonempty responses (0.103667ms)
+✔ observed credits can be supplied separately from list-price arithmetic (0.682084ms)
+✔ settled response headers are reported as an observed credit source (0.100417ms)
+✔ estimate uses cache-adjusted uncached count when provided (0.117042ms)
+✔ nearest-rank p50 and p95 match hand calculation (0.439958ms)
+✔ percentile rejects invalid p (0.20425ms)
+✔ small samples suppress median and p95 according to thresholds (0.79875ms)
+✔ sample summary separates outcomes and excludes cache hits from uncached latency (0.458625ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 245.362958

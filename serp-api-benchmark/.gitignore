@@ -1,0 +1,6 @@
+# Local raw runs (including response bodies) are for audit only.
+runs/
+node_modules/
+.env
+.env.*
+.DS_Store

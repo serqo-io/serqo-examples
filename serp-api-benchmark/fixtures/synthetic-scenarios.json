@@ -1,0 +1,22 @@
+[
+  {"id": "SYN-01", "queryId": "Q01", "scenario": "nonempty_complete"},
+  {"id": "SYN-02", "queryId": "Q02", "scenario": "nonempty_complete"},
+  {"id": "SYN-03", "queryId": "Q03", "scenario": "nonempty_complete"},
+  {"id": "SYN-04", "queryId": "Q04", "scenario": "nonempty_complete"},
+  {"id": "SYN-05", "queryId": "Q05", "scenario": "nonempty_complete"},
+  {"id": "SYN-06", "queryId": "Q06", "scenario": "nonempty_complete"},
+  {"id": "SYN-07", "queryId": "Q07", "scenario": "nonempty_complete"},
+  {"id": "SYN-08", "queryId": "Q08", "scenario": "nonempty_complete"},
+  {"id": "SYN-09", "queryId": "Q09", "scenario": "nonempty_complete"},
+  {"id": "SYN-10", "queryId": "Q10", "scenario": "nonempty_complete"},
+  {"id": "SYN-11", "queryId": "Q11", "scenario": "nonempty_complete"},
+  {"id": "SYN-12", "queryId": "Q12", "scenario": "nonempty_complete"},
+  {"id": "SYN-13", "queryId": "Q13", "scenario": "nonempty_complete"},
+  {"id": "SYN-14", "queryId": "Q14", "scenario": "nonempty_incomplete"},
+  {"id": "SYN-15", "queryId": "Q15", "scenario": "valid_empty"},
+  {"id": "SYN-16", "queryId": "Q16", "scenario": "valid_empty_cached"},
+  {"id": "SYN-17", "queryId": "Q17", "scenario": "http_200_success_false"},
+  {"id": "SYN-18", "queryId": "Q18", "scenario": "http_429"},
+  {"id": "SYN-19", "queryId": "Q19", "scenario": "http_504"},
+  {"id": "SYN-20", "queryId": "Q20", "scenario": "invalid_json"}
+]
