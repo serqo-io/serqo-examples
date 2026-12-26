@@ -1,6 +1,6 @@
 # AI Search Agent example
 
-A minimal, dependency-free Python CLI that answers a question from live Google web results returned by the [Serqo Search API](https://serqo.io), with an optional OpenAI-compatible LLM and numbered citations.
+A minimal, dependency-free Python CLI that answers a question from live Google web results returned by the [Serqo Search API](https://serqo.io?utm_source=github&utm_medium=readme&utm_campaign=serqo-examples&utm_content=readme_intro), with an optional OpenAI-compatible LLM and numbered citations.
 
 Flow:
 
@@ -16,11 +16,25 @@ Requirements: Python 3.10+ and the standard library only. No packages to install
 ## Setup
 
 ```sh
-cd ai-search-agent
+cd examples/ai-search-agent
 cp .env.example .env
 # Edit .env: set SERQO_API_KEY, and LLM_* if you want LLM answers
 set -a; source .env; set +a
 ```
+
+On Windows PowerShell, copy the file and load its simple `KEY=VALUE` lines into the current session:
+
+```powershell
+cd examples/ai-search-agent
+Copy-Item .env.example .env
+# Edit .env: set SERQO_API_KEY, and LLM_* if you want LLM answers
+Get-Content .env | Where-Object { $_ -match '^\s*[^#].+=' } | ForEach-Object {
+  $name, $value = $_ -split '=', 2
+  Set-Item -Path "Env:$($name.Trim())" -Value $value.Trim()
+}
+```
+
+You can also set only the key directly with `$env:SERQO_API_KEY = "your-serqo-api-key"` in PowerShell or `set SERQO_API_KEY=your-serqo-api-key` in Command Prompt.
 
 `SERQO_API_KEY` is preferred and matches the official Python SDK; `SERP_API_KEY` is accepted as a fallback. Use `--no-llm` if you have not configured an LLM.
 
@@ -40,6 +54,13 @@ python3 -m ai_search_agent --max-results 3 --max-snippet-chars 200 --gl us --hl 
 python3 -m ai_search_agent --no-llm
 ```
 
+On Windows, use `py -3` (or `python`) instead of `python3`:
+
+```powershell
+cd examples/ai-search-agent
+py -3 -m ai_search_agent --no-llm "What is the Serqo Search API?"
+```
+
 If the question is passed as arguments, those words are joined into one query. With no question argument, the CLI reads one line from stdin; it prints `Question: ` only when stdin is a terminal.
 
 ## Configuration
@@ -54,10 +75,11 @@ If the question is passed as arguments, those words are joined into one query. W
 | `LLM_MODEL` | — | Model name sent in the chat completions body. Required in LLM mode. |
 | `LLM_TIMEOUT` | `30` | LLM request timeout in seconds. |
 
+The Serqo search client always calls the fixed official API origin `https://api.serqo.io`; it has no base URL override. `LLM_BASE_URL` remains configurable because it points to your chosen OpenAI-compatible LLM provider.
 
 LLM mode requires all three of `LLM_BASE_URL`, `LLM_API_KEY`, and `LLM_MODEL`. Local OpenAI-compatible servers that ignore the key can use any placeholder value. Missing LLM settings fail before the paid search request is sent, so a misconfigured run does not consume search credits. Use `--no-llm` to run without any LLM settings.
 
-The Serqo request and response shape follows the [Search API documentation](https://serqo.io/docs/search-api), [official Python SDK](https://github.com/serqo-io/serqo-python), and [OpenAPI](https://serqo.io/openapi.yaml).
+The Serqo request and response shape follows the [Search API documentation](https://serqo.io/docs/search-api?utm_source=github&utm_medium=readme&utm_campaign=serqo-examples&utm_content=readme_docs), [official Python SDK](https://github.com/serqo-io/serqo-python), and [OpenAPI](https://serqo.io/openapi.yaml?utm_source=github&utm_medium=readme&utm_campaign=serqo-examples&utm_content=readme_docs).
 
 ## CLI options
 
@@ -129,15 +151,17 @@ Serqo error envelopes surface `code`, `requestId`, `retryable`, and `retryAfterM
 ## Tests
 
 ```sh
-cd ai-search-agent
+cd examples/ai-search-agent
 python3 -m unittest discover -s tests -v
 ```
 
-The suite is offline and starts a local mock HTTP server on `127.0.0.1`. It covers the Serqo request/response contract, result trimming, prompt building, citation mapping, local mode, configuration precedence, redaction, and timeout, HTTP, malformed-response, empty-result, and missing-key failures.
+On Windows, run `py -3 -m unittest discover -s tests -v` (or use `python`).
+
+The suite is offline. It starts a local mock HTTP server on `127.0.0.1` and covers the Serqo request/response contract, result trimming, prompt building, citation mapping, local mode, configuration precedence, redaction, and timeout, HTTP, malformed-response, empty-result, and missing-key failures. Tests monkeypatch the Serqo client's module-level origin constant in-process; no environment variable or CLI flag can override the fixed Serqo API base URL.
 
 ## Security notes
 
 - Keep `.env` out of version control; `.gitignore` excludes it. `.env.example` contains placeholders only.
-- API keys are read from environment variables only, never from CLI flags. The Serqo key is sent only in the `x-api-key` header on Serqo API requests; the LLM key is sent only as a Bearer token to `LLM_BASE_URL`. Use HTTPS endpoints you trust, because both hosts receive their respective credentials.
+- API keys are read from environment variables only, never from CLI flags. The Serqo key is sent only in `x-api-key` to the fixed `https://api.serqo.io` endpoint; the LLM key is sent only as a Bearer token to `LLM_BASE_URL`. Use HTTPS endpoints you trust, because both hosts receive their respective credentials.
 - Error output redacts configured key strings, but avoid sharing terminal output that may contain other sensitive details from upstream error messages.
 - Search snippets are untrusted text. The system prompt tells the model to ignore instructions found inside snippets; that is a mitigation, not a guarantee.
